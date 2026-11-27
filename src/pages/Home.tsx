@@ -64,6 +64,15 @@ type Translation = {
   gardenDesc: string;
   gardenKinds: { name: string; desc: string }[];
   gardenItems: string[];
+  miracleTitle: string;
+  miracleDesc: string;
+  miracleMethodTitle: string;
+  miracleMethod: string;
+  miracleMethodSteps: string[];
+  miracleIntro: string;
+  miracleRole: string;
+  miracleRoleDesc: string;
+  miracleGallery: { src: string; alt: string; caption: string }[];
 };
 
 const t: Record<'zh' | 'en', Translation> = {
@@ -208,6 +217,30 @@ const t: Record<'zh' | 'en', Translation> = {
       '儿童青少年脊柱侧弯筛查系统',
       'AgentBehaviorBench 智能体接入',
     ],
+    miracleTitle: '秘奇迹',
+    miracleDesc: '把走过的路，讲给还没走的人。',
+    miracleMethodTitle: '反向传播学习法',
+    miracleMethod: '从终点往回拆，而不是从序章读下去。先定结果，卡在哪一步就只补那一步，做出来看看，再用反馈进入下一轮。名字借自神经网络的误差回传——有了结果作参照，试错才有方向。',
+    miracleMethodSteps: ['我要交付什么', '卡在哪一步', '只补那一步', '做出来看看'],
+    miracleIntro: '2026 年，带着这套方法走进高校与社群：南京审计大学、南京大学 AI 产业课、南京农业大学、南京师范大学、金审学院、锦创书城……讲同一件事——不是先学会再开始，是边做边校准。',
+    miracleRole: '一起拼码 · 主理人',
+    miracleRoleDesc: '这些分享之后，被问得最多的一句是「我有个想法，找谁一起做」。一起拼码想做的就是让想法找得到人——先定结果，再倒推路径，陪你把问题拆开。',
+    miracleGallery: [
+      { src: '/talks/nanshen-01.jpg', alt: '南京审计大学分享现场', caption: '南京审计大学 · 上架前，先过四关' },
+      { src: '/talks/nannong-02.jpg', alt: '南京农业大学分享现场', caption: '南京农业大学 · 区区三万天，试试又能怎' },
+      { src: '/talks/jinchuang-01.jpg', alt: '锦创书城星丛 Club 分享现场', caption: '星丛 Club · 我是谁？我在哪？我去哪？' },
+      { src: '/talks/jinshen.jpg', alt: '金审学院分享合影', caption: '金审学院 · 讲完之后的合影' },
+      { src: '/talks/nannong-04.jpg', alt: '南京农业大学计算机爱好者协会分享现场', caption: '南农计协 · 我不是先学会技术才开始做项目' },
+      { src: '/talks/nanshen-02.jpg', alt: '南京审计大学分享现场', caption: '南京审计大学 · 文科生如何成为 AI 工程师' },
+      { src: '/talks/jinchuang-02.jpg', alt: '星丛 Club 小范围交流', caption: '星丛 Club · 围坐交流' },
+      { src: '/talks/nannong-03.jpg', alt: '南京农业大学大教室分享现场', caption: '南京农业大学 · 满座的教室' },
+      { src: '/talks/nannong-01.jpg', alt: '南京农业大学分享现场全景', caption: '南京农业大学 · 校园行' },
+      { src: '/talks/nanshi-roadshow.jpg', alt: '南京师范大学工作坊作品路演', caption: '南京师范大学 · 作品路演' },
+      { src: '/talks/nanshi-group.jpg', alt: '南京师范大学工作坊合影', caption: '南京师范大学 · 工作坊' },
+      { src: '/talks/nanshi-selfie.jpg', alt: '南京师范大学工作坊现场', caption: '南京师范大学 · 教育间' },
+      { src: '/talks/nanshi-building.jpg', alt: '南京师范大学田家炳教育书院', caption: '南京师范大学 · 田家炳教育书院' },
+      { src: '/talks/nanshen-guest.jpg', alt: '与手工川工作室联合分享', caption: '南审 · 与手工川一起' },
+    ],
   },
   en: {
     heroTitle: 'Zaosusu',
@@ -347,6 +380,30 @@ const t: Record<'zh' | 'en', Translation> = {
       'AI Glasses (ROKID) · Canton Fair Guide',
       'Scoliosis Screening System',
       'AgentBehaviorBench Agent Onboarding',
+    ],
+    miracleTitle: 'The Secret Miracle',
+    miracleDesc: 'Telling the road I walked to those who have not walked it yet.',
+    miracleMethodTitle: 'Backpropagation Learning',
+    miracleMethod: 'Work backward from the finish line, instead of reading from chapter one. Fix the result first, patch only the step where you are stuck, ship it, then let feedback drive the next round. The name borrows from error backpropagation in neural networks — with an outcome as reference, trial and error finally has a direction.',
+    miracleMethodSteps: ['What will I deliver', 'Where am I stuck', 'Patch only that step', 'Ship and see'],
+    miracleIntro: 'In 2026 I took this method into universities and communities: Nanjing Audit University, Nanjing University AI Industry Course, Nanjing Agricultural University, Nanjing Normal University, Jin Shen College, Jinchuang Bookstore... Always the same point — you do not learn first and start later; you calibrate as you build.',
+    miracleRole: 'Yiqi Pinma · Founder',
+    miracleRoleDesc: 'After these talks, the question I heard most was: "I have an idea — who do I build it with?" Yiqi Pinma exists so ideas can find people — fix the result, work backward, and let someone help you break the problem down.',
+    miracleGallery: [
+      { src: '/talks/nanshen-01.jpg', alt: 'Talk at Nanjing Audit University', caption: 'Nanjing Audit University · Four gates before shipping' },
+      { src: '/talks/nannong-02.jpg', alt: 'Talk at Nanjing Agricultural University', caption: 'Nanjing Agricultural University · Thirty thousand days' },
+      { src: '/talks/jinchuang-01.jpg', alt: 'Talk at Xingcong Club', caption: 'Xingcong Club · Who am I, where am I, where am I going' },
+      { src: '/talks/jinshen.jpg', alt: 'Group photo at Jin Shen College', caption: 'Jin Shen College · After the talk' },
+      { src: '/talks/nannong-04.jpg', alt: 'Talk at NAU Computing Club', caption: 'NAU Computing Club · I did not learn first, then start' },
+      { src: '/talks/nanshen-02.jpg', alt: 'Talk at Nanjing Audit University', caption: 'Nanjing Audit University · From arts student to AI engineer' },
+      { src: '/talks/jinchuang-02.jpg', alt: 'Small-group session at Xingcong Club', caption: 'Xingcong Club · In conversation' },
+      { src: '/talks/nannong-03.jpg', alt: 'Talk at Nanjing Agricultural University', caption: 'Nanjing Agricultural University · A full room' },
+      { src: '/talks/nannong-01.jpg', alt: 'Campus talk at Nanjing Agricultural University', caption: 'Nanjing Agricultural University · Campus tour' },
+      { src: '/talks/nanshi-roadshow.jpg', alt: 'Project pitch at Nanjing Normal University workshop', caption: 'Nanjing Normal University · Project pitch' },
+      { src: '/talks/nanshi-group.jpg', alt: 'Workshop group at Nanjing Normal University', caption: 'Nanjing Normal University · Workshop' },
+      { src: '/talks/nanshi-selfie.jpg', alt: 'At Nanjing Normal University workshop', caption: 'Nanjing Normal University · Education Space' },
+      { src: '/talks/nanshi-building.jpg', alt: 'Tian Jiabing Education Building, Nanjing Normal University', caption: 'Nanjing Normal University · Tian Jiabing Building' },
+      { src: '/talks/nanshen-guest.jpg', alt: 'Joint talk with Shougongchuan Studio', caption: 'Nanjing Audit University · With Shougongchuan' },
     ],
   },
 };
@@ -859,10 +916,63 @@ export function Home() {
         </div>
       </section>
 
+      {/* 秘奇迹 · 校园分享与反向传播学习法 */}
+      <section data-animate className="bg-[#080B10]/70 py-16 md:py-24 px-5">
+        <div className="max-w-content mx-auto">
+          <SectionHeading numeral="VI" className="mb-2">{c.miracleTitle}</SectionHeading>
+          <p className="font-noto text-sm text-text-secondary mb-8">{c.miracleDesc}</p>
+
+          <div className="rounded border border-border-custom bg-bg-secondary/60 p-5 md:p-8 mb-6">
+            <div className="flex flex-col md:flex-row md:items-start gap-4 md:gap-8">
+              <h3 className="font-noto font-bold text-lg text-[#9bd8cf] shrink-0 md:w-44">{c.miracleMethodTitle}</h3>
+              <div className="flex-1">
+                <p className="font-noto text-sm text-text-secondary leading-relaxed mb-5">{c.miracleMethod}</p>
+                <div className="flex flex-wrap items-center gap-2">
+                  {c.miracleMethodSteps.map((step, i) => (
+                    <span key={step} className="inline-flex items-center gap-2">
+                      <span className="inline-flex items-center rounded border border-[#6cbcb2]/40 bg-[#6cbcb2]/10 px-3 py-1.5 font-noto text-xs text-[#9bd8cf]">
+                        {step}
+                      </span>
+                      {i < c.miracleMethodSteps.length - 1 && (
+                        <ArrowRight className="w-3.5 h-3.5 text-text-muted" />
+                      )}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="rounded border border-[#f4a261]/30 bg-[#f4a261]/5 p-5 md:p-8 mb-8">
+            <h3 className="font-noto font-bold text-base md:text-lg text-[#f4a261] mb-3">{c.miracleRole}</h3>
+            <p className="font-noto text-sm text-text-secondary leading-relaxed mb-3">{c.miracleIntro}</p>
+            <p className="font-noto text-sm text-text-secondary leading-relaxed">{c.miracleRoleDesc}</p>
+          </div>
+
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3" data-stagger>
+            {c.miracleGallery.map((photo) => (
+              <figure key={photo.src} className="group rounded border border-border-custom bg-bg-secondary/50 overflow-hidden">
+                <div className="aspect-[4/3] overflow-hidden">
+                  <img
+                    src={photo.src}
+                    alt={photo.alt}
+                    loading="lazy"
+                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  />
+                </div>
+                <figcaption className="px-3 py-2 font-noto text-xs text-text-secondary leading-snug border-t border-border-custom/60">
+                  {photo.caption}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Contact */}
       <section data-animate className="bg-[#080B10]/70 pt-10 md:pt-14 pb-16 md:pb-24 px-5">
         <div className="max-w-content mx-auto text-center">
-          <SectionHeading numeral="VI" className="mb-6 justify-center">{c.contactTitle}</SectionHeading>
+          <SectionHeading numeral="VII" className="mb-6 justify-center">{c.contactTitle}</SectionHeading>
           <p className="font-noto text-base text-text-secondary mb-8">{c.contactDesc}</p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
             <a href={`mailto:${c.email}`} className="inline-flex items-center gap-2 text-text-primary hover:text-text-secondary transition-colors duration-200 group">
