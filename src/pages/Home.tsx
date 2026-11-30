@@ -175,7 +175,7 @@ const t: Record<'zh' | 'en', Translation> = {
     twoLinkCardTag: '产品落地',
     twoLinkCardDesc: '面向普通用户的AI虚拟角色伴侣工具。自定义角色、人设记忆、声音克隆、实时语音通话、角色图片生成，支持豆包聊天记录一键迁移。',
     xianbanCardTitle: '弦伴 String Studio',
-    xianbanCardTag: '创作工具',
+    xianbanCardTag: 'AI互动玩法',
     xianbanCardDesc: '本地运行的吉他演奏与歌曲创作工作室。比一个手势就能弹空气吉他，拍一张照片就能写歌，作品可下载、在线听、发邮件。现场不依赖外网，坐下来就能弹，弹完带走一首自己的歌。',
     awards: [
       { title: 'ADVX PICO赛道 Web应用第二名', desc: '优胜奖' },
@@ -345,7 +345,7 @@ const t: Record<'zh' | 'en', Translation> = {
     twoLinkCardTag: 'Product Launch',
     twoLinkCardDesc: 'An AI virtual character companion tool for everyday users. Custom roles, persona memory, voice cloning, real-time voice calls, character image generation, with one-click Doubao chat history migration.',
     xianbanCardTitle: 'String Studio',
-    xianbanCardTag: 'Creative Tool',
+    xianbanCardTag: 'AI Interaction',
     xianbanCardDesc: 'A guitar-performance and songwriting studio that runs locally. Play air guitar with a gesture, write a song from a photo, then download it, stream it, or email it. No internet needed on site — sit down, play, and leave with a song of your own.',
     awards: [
       { title: 'ADVX PICO Track Web App', desc: '2nd Place' },

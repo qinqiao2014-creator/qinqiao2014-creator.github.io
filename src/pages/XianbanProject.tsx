@@ -24,7 +24,7 @@ const photos = {
 const t = {
   zh: {
     back: '返回首页',
-    tag: '创作工具 · 本地运行',
+    tag: 'AI互动玩法 · 本地运行',
     title: '弦伴 String Studio',
     subtitle: '一个本地运行的吉他演奏与歌曲创作工作室',
     desc: '不用背指法，比一个手势就能弹空气吉他；想认真弹，还有教学模式。想写歌，拍一张照片，系统识别画面内容生成歌词。整套系统跑在自己的笔记本上，现场不依赖外网。',
@@ -61,7 +61,7 @@ const t = {
   },
   en: {
     back: 'Back to home',
-    tag: 'Creative Tool · Local First',
+    tag: 'AI Interaction · Local First',
     title: 'String Studio',
     subtitle: 'A guitar-performance and songwriting studio that runs locally',
     desc: 'No chords to memorize — a gesture is enough to play air guitar. For serious practice there is a teaching mode. To write a song, take a photo; the system reads the image and writes the lyrics. The whole thing runs on your own laptop, with no internet needed on site.',

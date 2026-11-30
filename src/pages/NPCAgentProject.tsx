@@ -27,9 +27,11 @@ import { AwardPhotos } from "../components/AwardPhotos";
 const awardPhotos = {
   zh: [
     { src: "/awards/npc-01-stepfun-award.jpg", alt: "阶跃星辰 Agent Builder Hackathon 一等奖", caption: "StepFun Agent Builder Hackathon · 南京站 · 一等奖" },
+    { src: "/awards/npc-02-goai-top300.jpg", alt: "GOAI 新智基座赛道 TOP300 纪念服", caption: "GOAI 世界人工智能开源大赛 · 新智基座赛道 · TOP300" },
   ],
   en: [
     { src: "/awards/npc-01-stepfun-award.jpg", alt: "StepFun Agent Builder Hackathon first prize", caption: "StepFun Agent Builder Hackathon · Nanjing · First Prize" },
+    { src: "/awards/npc-02-goai-top300.jpg", alt: "GOAI Agent Infra Top 300 commemorative shirts", caption: "GOAI World AI Open Source Competition · Agent Infra · Top 300" },
   ],
 };
 
