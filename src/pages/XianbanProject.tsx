@@ -24,7 +24,7 @@ const photos = {
 const t = {
   zh: {
     back: '返回首页',
-    tag: '手工川工作室 · 品牌合伙人阿早',
+    tag: '创作工具 · 本地运行',
     title: '弦伴 String Studio',
     subtitle: '一个本地运行的吉他演奏与歌曲创作工作室',
     desc: '不用背指法，比一个手势就能弹空气吉他；想认真弹，还有教学模式。想写歌，拍一张照片，系统识别画面内容生成歌词。整套系统跑在自己的笔记本上，现场不依赖外网。',
@@ -53,9 +53,6 @@ const t = {
     archDesc: '整套系统跑在自己的笔记本上，现场不依赖外网——能开、能弹、能听。云端只负责编曲这一段。',
     archPoints: ['本地手势识别与演奏', '云端编曲与歌词生成', '作品本地库 + 邮件分发'],
 
-    roleTitle: '我的身份',
-    roleDesc: '手工川工作室（Lovstudio.AI）品牌合伙人。创始人手工川，产品弦伴。工作室致力于探索超级个体的能力边界与孵化，产品还包括 Yoda「通鉴鸟镇」——全球互联网大赛三等奖。',
-
     galleryTitle: '现场',
     galleryDesc: 'OPC 超级派 · 北京 · 2026.11.28—29',
 
@@ -64,7 +61,7 @@ const t = {
   },
   en: {
     back: 'Back to home',
-    tag: 'Lovstudio.AI · Brand Partner Azao',
+    tag: 'Creative Tool · Local First',
     title: 'String Studio',
     subtitle: 'A guitar-performance and songwriting studio that runs locally',
     desc: 'No chords to memorize — a gesture is enough to play air guitar. For serious practice there is a teaching mode. To write a song, take a photo; the system reads the image and writes the lyrics. The whole thing runs on your own laptop, with no internet needed on site.',
@@ -92,9 +89,6 @@ const t = {
     archTitle: 'Local first',
     archDesc: 'The whole system runs on your own laptop, with no internet on site — you can open it, play it, listen to it. Only arrangement goes to the cloud.',
     archPoints: ['Local gesture recognition and performance', 'Cloud arrangement and lyric generation', 'Local library plus email delivery'],
-
-    roleTitle: 'My role',
-    roleDesc: 'Brand partner at Lovstudio.AI. Founder: Shougongchuan. Product: String Studio. The studio explores the boundaries and incubation of solo creators; its products also include Yoda, a winner at the Global Internet Competition.',
 
     galleryTitle: 'On site',
     galleryDesc: 'OPC Super Party · Beijing · 2026.11.28–29',
@@ -183,14 +177,6 @@ export function XianbanProject() {
                   {point}
                 </span>
               ))}
-            </div>
-          </section>
-
-          {/* Role */}
-          <section className="mb-12">
-            <h2 className="font-noto font-bold text-xl md:text-2xl text-[#f4a261] mb-4">{c.roleTitle}</h2>
-            <div className="rounded border border-[#f4a261]/30 bg-[#f4a261]/5 p-5 md:p-8">
-              <p className="font-noto text-sm text-text-secondary leading-relaxed">{c.roleDesc}</p>
             </div>
           </section>
 
