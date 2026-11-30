@@ -22,6 +22,16 @@ import { Link } from "react-router-dom";
 import { useLang } from "../context/LanguageContext";
 import { Footer } from "../sections/Footer";
 import { ImageLightbox } from "../components/ImageLightbox";
+import { AwardPhotos } from "../components/AwardPhotos";
+
+const awardPhotos = {
+  zh: [
+    { src: "/awards/npc-01-stepfun-award.jpg", alt: "阶跃星辰 Agent Builder Hackathon 一等奖", caption: "StepFun Agent Builder Hackathon · 南京站 · 一等奖" },
+  ],
+  en: [
+    { src: "/awards/npc-01-stepfun-award.jpg", alt: "StepFun Agent Builder Hackathon first prize", caption: "StepFun Agent Builder Hackathon · Nanjing · First Prize" },
+  ],
+};
 
 const t = {
   zh: {
@@ -1630,6 +1640,12 @@ export function NPCAgentProject() {
           </div>
         </div>
       </section>
+
+      <AwardPhotos
+        title={lang === "en" ? "Award photos" : "获奖现场"}
+        desc={lang === "en" ? "StepFun Agent Builder Hackathon · Nanjing · 2026" : "阶跃星辰 Agent Builder Hackathon · 南京站 · 2026"}
+        photos={awardPhotos[lang as "zh" | "en"] || awardPhotos.zh}
+      />
 
       {/* New Architecture: Agent-module-first */}
       <section className="bg-bg-secondary py-16 md:py-24 px-5">

@@ -2,6 +2,26 @@ import { ExternalLink, ArrowLeft, Smartphone, Server, Cloud, GitBranch, Database
 import { Link } from 'react-router-dom';
 import { useLang } from '../context/LanguageContext';
 import { Footer } from '../sections/Footer';
+import { AwardPhotos } from '../components/AwardPhotos';
+
+const awardPhotos = {
+  zh: [
+    { src: '/awards/walk-01-excellence.jpg', alt: 'WAIC 优秀奖领奖', caption: 'WAIC Future Tech OPC · 独立先锋挑战赛 · 优秀奖' },
+    { src: '/awards/walk-02-poster.jpg', alt: '走路修仙项目展板', caption: '项目展板 · 走路修仙' },
+    { src: '/awards/walk-03-waic-selfie.jpg', alt: 'WAIC 现场', caption: 'WAIC 世界人工智能大会 · 现场' },
+    { src: '/awards/walk-04-opc-certificate.jpg', alt: 'OPC 菁英训练营获奖证书', caption: '南京市人工智能 OPC 菁英训练营 · 获奖' },
+    { src: '/awards/walk-05-maker-award.jpg', alt: '创客中国优胜奖颁奖', caption: '创客中国江苏 · 优胜奖颁奖' },
+    { src: '/awards/walk-06-maker-pitch.jpg', alt: '创客中国路演现场', caption: '第十一届创客中国 · 江苏省中小企业创新创业大赛' },
+  ],
+  en: [
+    { src: '/awards/walk-01-excellence.jpg', alt: 'WAIC Excellence Award', caption: 'WAIC Future Tech OPC · Excellence Award' },
+    { src: '/awards/walk-02-poster.jpg', alt: 'WalkingXiuxian project poster', caption: 'Project poster · WalkingXiuxian' },
+    { src: '/awards/walk-03-waic-selfie.jpg', alt: 'At WAIC', caption: 'WAIC · World Artificial Intelligence Conference' },
+    { src: '/awards/walk-04-opc-certificate.jpg', alt: 'OPC training camp award', caption: 'Nanjing AI OPC Elite Camp · Awarded' },
+    { src: '/awards/walk-05-maker-award.jpg', alt: 'Maker China award ceremony', caption: 'Maker China Jiangsu · Excellence Award' },
+    { src: '/awards/walk-06-maker-pitch.jpg', alt: 'Maker China pitch', caption: '11th Maker China · Jiangsu SME Innovation Competition' },
+  ],
+};
 
 const t = {
   zh: {
@@ -381,6 +401,12 @@ export function WalkingXiuxian() {
           </div>
         </div>
       </section>
+
+      <AwardPhotos
+        title={lang === 'en' ? 'Award photos' : '获奖现场'}
+        desc={lang === 'en' ? 'WAIC · OPC Elite Camp · Maker China Jiangsu' : 'WAIC · OPC 菁英训练营 · 创客中国'}
+        photos={awardPhotos[lang as 'zh' | 'en'] || awardPhotos.zh}
+      />
 
       {/* Architecture */}
       <section className="bg-bg-secondary py-16 md:py-24 px-5">

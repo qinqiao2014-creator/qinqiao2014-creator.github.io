@@ -20,6 +20,20 @@ import {
 import { Link } from 'react-router-dom';
 import { useLang } from '../context/LanguageContext';
 import { Footer } from '../sections/Footer';
+import { AwardPhotos } from '../components/AwardPhotos';
+
+const awardPhotos = {
+  zh: [
+    { src: '/awards/distance-01-adventurex-team.jpg', alt: 'distance 团队在 AdventureX 展位', caption: 'AdventureX 2026 · distance 团队与展位' },
+    { src: '/awards/distance-02-tripothon-award.jpg', alt: 'Tripothon S1 领奖合影', caption: 'Tripothon S1 · 上海 XR 赛道颁奖现场' },
+    { src: '/awards/distance-03-top100.jpg', alt: 'Tripothon 全球 Top100 榜单', caption: 'Tripothon S1 · 全球总榜 Top100（VR / XR / AR 赛道）', fit: 'contain' as const },
+  ],
+  en: [
+    { src: '/awards/distance-01-adventurex-team.jpg', alt: 'distance team at AdventureX', caption: 'AdventureX 2026 · The distance team and booth' },
+    { src: '/awards/distance-02-tripothon-award.jpg', alt: 'Tripothon S1 award ceremony', caption: 'Tripothon S1 · Shanghai XR Track awards' },
+    { src: '/awards/distance-03-top100.jpg', alt: 'Tripothon Global Top 100 list', caption: 'Tripothon S1 · Global Top 100 (VR / XR / AR track)', fit: 'contain' as const },
+  ],
+};
 
 // 两支宣传片，面向不同场合，都保留：
 //   · 原版产品介绍片（AdventureX 比赛 Demo 完整演示）
@@ -826,6 +840,11 @@ export function DistanceProject() {
         </div>
 
 
+        <AwardPhotos
+          title={lang === 'en' ? 'Award photos' : '获奖现场'}
+          desc={lang === 'en' ? 'AdventureX 2026 · Tripothon S1' : 'AdventureX 2026 · Tripothon S1'}
+          photos={awardPhotos[lang as 'zh' | 'en'] || awardPhotos.zh}
+        />
       </main>
 
       <Footer />

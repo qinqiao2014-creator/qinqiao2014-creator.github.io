@@ -3,7 +3,25 @@ import { Link } from 'react-router-dom';
 import { useLang } from '../context/LanguageContext';
 import { Footer } from '../sections/Footer';
 import { ImageLightbox } from '../components/ImageLightbox';
+import { AwardPhotos } from '../components/AwardPhotos';
 import { useState } from 'react';
+
+const awardPhotos = {
+  zh: [
+    { src: '/awards/duck-01-winner-board.jpg', alt: '抖音AI创变者计划一等奖领奖', caption: '抖音AI创变者计划 · 南京站 · 一等奖' },
+    { src: '/awards/duck-03-solo-certificate.jpg', alt: '一等奖证书', caption: '一等奖证书 · 《逃鸭！南京！》' },
+    { src: '/awards/duck-02-certificates.jpg', alt: '获奖团队与一等奖证书', caption: '团队与一等奖证书' },
+    { src: '/awards/duck-04-team-board.jpg', alt: '团队在一等奖展板前', caption: '黑客松联赛 · 南京金陵站' },
+    { src: '/awards/duck-05-group.jpg', alt: '活动现场全员合影', caption: '活动全员合影' },
+  ],
+  en: [
+    { src: '/awards/duck-01-winner-board.jpg', alt: 'First prize at Douyin AI Innovator', caption: 'Douyin AI Innovator · Nanjing · First Prize' },
+    { src: '/awards/duck-03-solo-certificate.jpg', alt: 'First prize certificate', caption: 'First Prize Certificate · Duck Escape: Nanjing' },
+    { src: '/awards/duck-02-certificates.jpg', alt: 'Team with first prize certificates', caption: 'The team with first prize certificates' },
+    { src: '/awards/duck-04-team-board.jpg', alt: 'Team at the winner board', caption: 'Hackathon League · Nanjing' },
+    { src: '/awards/duck-05-group.jpg', alt: 'Group photo at the venue', caption: 'Group photo at the venue' },
+  ],
+};
 
 const t = {
   zh: {
@@ -301,6 +319,12 @@ export function DuckEscapeProject() {
           </div>
         </div>
       </section>
+
+      <AwardPhotos
+        title={lang === 'en' ? 'Award photos' : '获奖现场'}
+        desc={lang === 'en' ? 'Douyin AI Innovator Competition · Nanjing · 2026' : '抖音AI创变者大赛 · 南京站 · 2026'}
+        photos={awardPhotos[lang as 'zh' | 'en'] || awardPhotos.zh}
+      />
 
       {/* Architecture */}
       <section className="bg-bg-secondary py-16 md:py-24 px-5">

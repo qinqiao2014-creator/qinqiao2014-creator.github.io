@@ -33,9 +33,22 @@ const t = {
     steps: ['我要交付什么', '卡在哪一步', '只补那一步', '做出来看看'],
     intro:
       '2026 年，带着这套方法走进高校与社群：南京审计大学、南京大学 AI 产业课、南京农业大学、南京师范大学、金审学院、锦创书城……讲同一件事——不是先学会再开始，是边做边校准。',
-    roleTitle: '一起拼码 · 主理人',
-    roleDesc:
-      '这些分享之后，被问得最多的一句是「我有个想法，找谁一起做」。一起拼码想做的就是让想法找得到人——先定结果，再倒推路径，陪你把问题拆开。',
+    roleTitle: '身份',
+    roleDesc: '两个让我把想法落地的身份。',
+    roleCards: [
+      {
+        name: '一起拼码 · 主理人',
+        desc: '这些分享之后，被问得最多的一句是「我有个想法，找谁一起做」。一起拼码想做的就是让想法找得到人——先定结果，再倒推路径，陪你把问题拆开。',
+        img: '/identity/yqpinma.jpg',
+        alt: '在一场校园分享中讲反向传播学习法',
+      },
+      {
+        name: '手工川工作室 · 品牌合伙人',
+        desc: '手工川工作室（Lovstudio.AI）致力于探索超级个体的能力边界与孵化。产品弦伴 String Studio——一个本地运行的吉他演奏与歌曲创作工作室，不用背指法，比一个手势就能弹空气吉他。',
+        img: '/identity/shougongchuan.jpg',
+        alt: '手工川工作室海报：创始人手工川、品牌合伙人阿早、产品弦伴',
+      },
+    ],
     galleryTitle: '现场',
     galleryDesc: '2026 · 高校与社群分享',
     footerNote: '反向传播学习法是一起拼码的核心方法。',
@@ -52,9 +65,22 @@ const t = {
     steps: ['What will I deliver', 'Where am I stuck', 'Patch only that step', 'Ship and see'],
     intro:
       'In 2026 I took this method into universities and communities: Nanjing Audit University, Nanjing University AI Industry Course, Nanjing Agricultural University, Nanjing Normal University, Jin Shen College, Jinchuang Bookstore... Always the same point — you do not learn first and start later; you calibrate as you build.',
-    roleTitle: 'Yiqi Pinma · Founder',
-    roleDesc:
-      'After these talks, the question I heard most was: "I have an idea — who do I build it with?" Yiqi Pinma exists so ideas can find people — fix the result, work backward, and let someone help you break the problem down.',
+    roleTitle: 'Roles',
+    roleDesc: 'Two roles that turn ideas into things that exist.',
+    roleCards: [
+      {
+        name: 'Yiqi Pinma · Founder',
+        desc: 'After these talks, the question I heard most was: "I have an idea — who do I build it with?" Yiqi Pinma exists so ideas can find people — fix the result, work backward, and let someone help you break the problem down.',
+        img: '/identity/yqpinma.jpg',
+        alt: 'Talking about Backpropagation Learning on campus',
+      },
+      {
+        name: 'Lovstudio.AI · Brand Partner',
+        desc: 'Lovstudio.AI explores the boundaries and incubation of solo creators. Its product String Studio is a local guitar-performance and songwriting studio — no chords to memorize, just a gesture to play air guitar.',
+        img: '/identity/shougongchuan.jpg',
+        alt: 'Lovstudio.AI poster: founder Shougongchuan, brand partner Azao, product String Studio',
+      },
+    ],
     galleryTitle: 'On site',
     galleryDesc: '2026 · Universities and communities',
     footerNote: 'Backpropagation Learning is the core method of Yiqi Pinma.',
@@ -115,11 +141,28 @@ export function SecretMiracle() {
               <Users className="w-4 h-4 text-[#f4a261]" />
               <h2 className="font-noto font-bold text-lg text-[#f4a261]">{c.roleTitle}</h2>
             </div>
-            <div className="rounded border border-[#f4a261]/30 bg-[#f4a261]/5 p-5 md:p-8">
-              <p className="font-noto text-sm text-text-secondary leading-relaxed mb-3">{c.intro}</p>
-              <p className="font-noto text-sm text-text-secondary leading-relaxed">{c.roleDesc}</p>
-              <p className="font-noto text-xs text-text-muted/70 mt-5">{c.footerNote}</p>
+            <p className="font-noto text-sm text-text-secondary leading-relaxed mb-4">{c.intro}</p>
+            <p className="font-noto text-sm text-text-muted mb-4">{c.roleDesc}</p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {c.roleCards.map((card) => (
+                <div key={card.name} className="flex flex-col rounded border border-[#f4a261]/30 bg-[#f4a261]/5 overflow-hidden">
+                  <div className="h-40 overflow-hidden bg-black/30">
+                    <img
+                      src={card.img}
+                      alt={card.alt}
+                      loading="lazy"
+                      className="w-full h-full object-cover"
+                      style={card.img.includes('shougongchuan') ? { objectPosition: 'center 78%' } : { objectPosition: 'center 30%' }}
+                    />
+                  </div>
+                  <div className="p-5 flex-1">
+                    <h3 className="font-noto font-bold text-base text-[#f4a261] mb-3">{card.name}</h3>
+                    <p className="font-noto text-sm text-text-secondary leading-relaxed">{card.desc}</p>
+                  </div>
+                </div>
+              ))}
             </div>
+            <p className="font-noto text-xs text-text-muted/70 mt-5">{c.footerNote}</p>
           </section>
 
           {/* Gallery */}
