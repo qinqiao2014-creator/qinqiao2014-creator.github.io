@@ -66,6 +66,8 @@ type Translation = {
   gardenItems: string[];
   miracleTitle: string;
   miracleDesc: string;
+  miracleTeaser: string;
+  miracleCta: string;
   miracleMethodTitle: string;
   miracleMethod: string;
   miracleMethodSteps: string[];
@@ -219,6 +221,8 @@ const t: Record<'zh' | 'en', Translation> = {
     ],
     miracleTitle: '秘奇迹',
     miracleDesc: '把走过的路，讲给还没走的人。',
+    miracleTeaser: '从终点往回拆的「反向传播学习法」，和它长出来的「一起拼码」。',
+    miracleCta: '读完整故事',
     miracleMethodTitle: '反向传播学习法',
     miracleMethod: '从终点往回拆，而不是从序章读下去。先定结果，卡在哪一步就只补那一步，做出来看看，再用反馈进入下一轮。名字借自神经网络的误差回传——有了结果作参照，试错才有方向。',
     miracleMethodSteps: ['我要交付什么', '卡在哪一步', '只补那一步', '做出来看看'],
@@ -383,6 +387,8 @@ const t: Record<'zh' | 'en', Translation> = {
     ],
     miracleTitle: 'The Secret Miracle',
     miracleDesc: 'Telling the road I walked to those who have not walked it yet.',
+    miracleTeaser: 'Backpropagation Learning — working backward from the end — and the community it grew into.',
+    miracleCta: 'Read the full story',
     miracleMethodTitle: 'Backpropagation Learning',
     miracleMethod: 'Work backward from the finish line, instead of reading from chapter one. Fix the result first, patch only the step where you are stuck, ship it, then let feedback drive the next round. The name borrows from error backpropagation in neural networks — with an outcome as reference, trial and error finally has a direction.',
     miracleMethodSteps: ['What will I deliver', 'Where am I stuck', 'Patch only that step', 'Ship and see'],
@@ -916,56 +922,40 @@ export function Home() {
         </div>
       </section>
 
-      {/* 秘奇迹 · 校园分享与反向传播学习法 */}
+      {/* 秘奇迹 · 分享入口（完整内容在详情页） */}
       <section data-animate className="bg-[#080B10]/70 py-16 md:py-24 px-5">
         <div className="max-w-content mx-auto">
           <SectionHeading numeral="VI" className="mb-2">{c.miracleTitle}</SectionHeading>
           <p className="font-noto text-sm text-text-secondary mb-8">{c.miracleDesc}</p>
 
-          <div className="rounded border border-border-custom bg-bg-secondary/60 p-5 md:p-8 mb-6">
-            <div className="flex flex-col md:flex-row md:items-start gap-4 md:gap-8">
-              <h3 className="font-noto font-bold text-lg text-[#9bd8cf] shrink-0 md:w-44">{c.miracleMethodTitle}</h3>
-              <div className="flex-1">
-                <p className="font-noto text-sm text-text-secondary leading-relaxed mb-5">{c.miracleMethod}</p>
-                <div className="flex flex-wrap items-center gap-2">
-                  {c.miracleMethodSteps.map((step, i) => (
-                    <span key={step} className="inline-flex items-center gap-2">
-                      <span className="inline-flex items-center rounded border border-[#6cbcb2]/40 bg-[#6cbcb2]/10 px-3 py-1.5 font-noto text-xs text-[#9bd8cf]">
-                        {step}
-                      </span>
-                      {i < c.miracleMethodSteps.length - 1 && (
-                        <ArrowRight className="w-3.5 h-3.5 text-text-muted" />
-                      )}
-                    </span>
-                  ))}
+          <Link
+            to="/secret-miracle"
+            className="group block rounded border border-border-custom bg-bg-secondary/60 overflow-hidden hover:border-[#6cbcb2]/50 transition-colors duration-300"
+          >
+            <div className="flex flex-col md:flex-row">
+              <div className="flex-1 p-6 md:p-8">
+                <div className="inline-flex items-center gap-2 text-[#9bd8cf] mb-3">
+                  <Sparkles className="w-4 h-4" />
+                  <span className="font-noto text-xs tracking-wide">{c.miracleMethodTitle}</span>
+                </div>
+                <p className="font-noto text-base text-text-primary leading-relaxed mb-5">{c.miracleTeaser}</p>
+                <span className="inline-flex items-center gap-2 font-noto text-sm text-[#9bd8cf] group-hover:text-text-primary transition-colors duration-200">
+                  {c.miracleCta}
+                  <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+                </span>
+              </div>
+              <div className="md:w-80 p-1 md:p-2">
+                <div className="aspect-[16/9] md:aspect-[4/3] overflow-hidden rounded-sm h-full">
+                  <img
+                    src={c.miracleGallery[0].src}
+                    alt={c.miracleGallery[0].alt}
+                    loading="lazy"
+                    className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-300"
+                  />
                 </div>
               </div>
             </div>
-          </div>
-
-          <div className="rounded border border-[#f4a261]/30 bg-[#f4a261]/5 p-5 md:p-8 mb-8">
-            <h3 className="font-noto font-bold text-base md:text-lg text-[#f4a261] mb-3">{c.miracleRole}</h3>
-            <p className="font-noto text-sm text-text-secondary leading-relaxed mb-3">{c.miracleIntro}</p>
-            <p className="font-noto text-sm text-text-secondary leading-relaxed">{c.miracleRoleDesc}</p>
-          </div>
-
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3" data-stagger>
-            {c.miracleGallery.map((photo) => (
-              <figure key={photo.src} className="group rounded border border-border-custom bg-bg-secondary/50 overflow-hidden">
-                <div className="aspect-[4/3] overflow-hidden">
-                  <img
-                    src={photo.src}
-                    alt={photo.alt}
-                    loading="lazy"
-                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                  />
-                </div>
-                <figcaption className="px-3 py-2 font-noto text-xs text-text-secondary leading-snug border-t border-border-custom/60">
-                  {photo.caption}
-                </figcaption>
-              </figure>
-            ))}
-          </div>
+          </Link>
         </div>
       </section>
 
