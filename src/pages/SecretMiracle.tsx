@@ -48,11 +48,11 @@ const iconMap = { gesture: Guitar, camera: Camera, music: Music2, mail: Mail };
 const t = {
   zh: {
     back: '返回首页',
-    kicker: 'VI · 两个身份',
+    kicker: 'VI · 身份',
     title: '秘奇迹',
     subtitle: '把走过的路，讲给还没走的人；把想做的事，做成真实存在的东西。',
     desc: '博尔赫斯写过一个被判死刑的剧作家：行刑的一瞬，上帝在他脑内拉出整整一年，让他把想写的写完。分享也是这样——把从项目里趟出来的方法，挤进一个正在关闭的窗口，交出去。',
-    roleIntro: '两个让我把想法落地的身份。',
+    roleIntro: '让我把想法落地的身份。',
     yiqipinma: {
       name: '一起拼码 · 主理人',
       desc: '这些分享之后，被问得最多的一句是「我有个想法，找谁一起做」。一起拼码想做的就是让想法找得到人——先定结果，再倒推路径，陪你把问题拆开。',
@@ -66,7 +66,7 @@ const t = {
     },
     lovstudio: {
       name: '手工川工作室 · 品牌合伙人',
-      desc: '手工川工作室（Lovstudio.AI）致力于探索超级个体的能力边界与孵化。除了弦伴，工作室也持续尝试把 AI 能力做成普通人能直接使用、现场能跑起来的产品。',
+      desc: '手工川，手工川工作室创始人，全国 OPC 先锋人物。手工川工作室（Lovstudio.AI）专注于内容创作与效率工具，提供 Skill、AI 创造营、百日陪跑、企业 AI 落地咨询等解决方案；也持续把 AI 能力做成普通人能直接使用、现场能跑起来的产品。',
       productTag: 'AI互动玩法 · 本地运行',
       productTitle: '弦伴 String Studio',
       productSubtitle: '一个本地运行的吉他演奏与歌曲创作工作室',
@@ -98,11 +98,11 @@ const t = {
   },
   en: {
     back: 'Back to home',
-    kicker: 'VI · Two roles',
+    kicker: 'VI · Roles',
     title: 'The Secret Miracle',
     subtitle: 'Telling the road I walked to those who have not walked it yet; building the things I imagined into reality.',
     desc: 'Borges wrote of a playwright sentenced to death: in the instant of execution, God stretched a whole year inside his head so he could finish what he had to write. Sharing is like that — taking a method carved out of real projects and handing it over before the window closes.',
-    roleIntro: 'Two roles that turn ideas into things that exist.',
+    roleIntro: 'Roles that turn ideas into things that exist.',
     yiqipinma: {
       name: 'Yiqi Pinma · Founder',
       desc: 'After these talks, the question I heard most was: "I have an idea — who do I build it with?" Yiqi Pinma exists so ideas can find people — fix the result, work backward, and let someone help you break the problem down.',
@@ -116,7 +116,7 @@ const t = {
     },
     lovstudio: {
       name: 'Lovstudio.AI · Brand Partner',
-      desc: 'Lovstudio.AI explores the boundaries and incubation of solo creators. Alongside String Studio, the studio keeps turning AI capabilities into products that ordinary people can use directly and that can run live on site.',
+      desc: 'Shougongchuan is the founder of Lovstudio.AI and a national OPC pioneer. The studio focuses on content creation and productivity tools, offering skills, AI creation camps, 100-day coaching, and enterprise AI consulting, while turning AI capabilities into products people can use directly and run live on site.',
       productTag: 'AI Interaction · Local First',
       productTitle: 'String Studio',
       productSubtitle: 'A guitar-performance and songwriting studio that runs locally',
@@ -179,7 +179,7 @@ export function SecretMiracle() {
           {/* Identity 01: Yiqi Pinma */}
           <section id="yiqipinma" className="mb-24">
             <div className="grid grid-cols-1 md:grid-cols-[320px_1fr] gap-6 mb-10">
-              <div className="rounded border border-[#f4a261]/30 bg-[#f4a261]/5 overflow-hidden">
+              <div className="overflow-hidden">
                 <div className="aspect-[4/3] overflow-hidden bg-black/30">
                   <img
                     src="/identity/yqpinma.jpg"
@@ -190,7 +190,6 @@ export function SecretMiracle() {
                 </div>
               </div>
               <div>
-                <span className="font-inter text-xs text-[#f4a261] tracking-widest">IDENTITY 01</span>
                 <h2 className="font-serif-lit font-bold text-2xl md:text-3xl text-text-primary mt-2 mb-4">{c.yiqipinma.name}</h2>
                 <p className="font-noto text-sm md:text-base text-text-secondary leading-relaxed mb-4">{c.yiqipinma.desc}</p>
                 <p className="font-noto text-sm text-text-muted leading-relaxed">{c.yiqipinma.intro}</p>
@@ -242,7 +241,7 @@ export function SecretMiracle() {
           {/* Identity 02: Lovstudio.AI */}
           <section id="lovstudio" className="pt-16 border-t border-border-custom">
             <div className="grid grid-cols-1 md:grid-cols-[320px_1fr] gap-6 mb-12">
-              <div className="rounded border border-[#f4a261]/30 bg-[#f4a261]/5 overflow-hidden">
+              <div className="overflow-hidden">
                 <div className="aspect-[4/3] overflow-hidden bg-black/30">
                   <img
                     src="/identity/shougongchuan.jpg"
@@ -253,7 +252,6 @@ export function SecretMiracle() {
                 </div>
               </div>
               <div>
-                <span className="font-inter text-xs text-[#f4a261] tracking-widest">IDENTITY 02</span>
                 <h2 className="font-serif-lit font-bold text-2xl md:text-3xl text-text-primary mt-2 mb-4">{c.lovstudio.name}</h2>
                 <p className="font-noto text-sm md:text-base text-text-secondary leading-relaxed">{c.lovstudio.desc}</p>
               </div>

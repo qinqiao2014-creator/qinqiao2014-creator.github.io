@@ -74,6 +74,8 @@ type Translation = {
   miracleIntro: string;
   miracleRole: string;
   miracleRoleDesc: string;
+  miracleRole2: string;
+  miracleRole2Desc: string;
   miracleGallery: { src: string; alt: string; caption: string }[];
 };
 
@@ -229,6 +231,8 @@ const t: Record<'zh' | 'en', Translation> = {
     miracleIntro: '2026 年，带着这套方法走进高校与社群：南京审计大学、南京大学 AI 产业课、南京农业大学、南京师范大学、金审学院、锦创书城……讲同一件事——不是先学会再开始，是边做边校准。',
     miracleRole: '一起拼码 · 主理人',
     miracleRoleDesc: '这些分享之后，被问得最多的一句是「我有个想法，找谁一起做」。一起拼码想做的就是让想法找得到人——先定结果，再倒推路径，陪你把问题拆开。',
+    miracleRole2: '手工川工作室 · 品牌合伙人',
+    miracleRole2Desc: '手工川，手工川工作室创始人、全国 OPC 先锋人物。工作室专注内容创作与效率工具，旗下产品弦伴把 AI 变成人人可玩的音乐现场。',
     miracleGallery: [
       { src: '/talks/nanshen-01.jpg', alt: '南京审计大学分享现场', caption: '南京审计大学 · 上架前，先过四关' },
       { src: '/talks/nannong-02.jpg', alt: '南京农业大学分享现场', caption: '南京农业大学 · 区区三万天，试试又能怎' },
@@ -395,6 +399,8 @@ const t: Record<'zh' | 'en', Translation> = {
     miracleIntro: 'In 2026 I took this method into universities and communities: Nanjing Audit University, Nanjing University AI Industry Course, Nanjing Agricultural University, Nanjing Normal University, Jin Shen College, Jinchuang Bookstore... Always the same point — you do not learn first and start later; you calibrate as you build.',
     miracleRole: 'Yiqi Pinma · Founder',
     miracleRoleDesc: 'After these talks, the question I heard most was: "I have an idea — who do I build it with?" Yiqi Pinma exists so ideas can find people — fix the result, work backward, and let someone help you break the problem down.',
+    miracleRole2: 'Lovstudio.AI · Brand Partner',
+    miracleRole2Desc: 'Shougongchuan, founder of Lovstudio.AI and a national OPC pioneer. The studio builds content and productivity tools, including String Studio, which turns AI into a music experience anyone can play.',
     miracleGallery: [
       { src: '/talks/nanshen-01.jpg', alt: 'Talk at Nanjing Audit University', caption: 'Nanjing Audit University · Four gates before shipping' },
       { src: '/talks/nannong-02.jpg', alt: 'Talk at Nanjing Agricultural University', caption: 'Nanjing Agricultural University · Thirty thousand days' },
@@ -929,34 +935,31 @@ export function Home() {
           <SectionHeading numeral="VI" className="mb-2">{c.miracleTitle}</SectionHeading>
           <p className="font-noto text-sm text-text-secondary mb-8">{c.miracleDesc}</p>
 
-          <Link
-            to="/secret-miracle"
-            className="group block rounded border border-border-custom bg-bg-secondary/60 overflow-hidden hover:border-[#6cbcb2]/50 transition-colors duration-300"
-          >
-            <div className="flex flex-col md:flex-row">
-              <div className="flex-1 p-6 md:p-8">
-                <div className="inline-flex items-center gap-2 text-[#9bd8cf] mb-3">
-                  <Sparkles className="w-4 h-4" />
-                  <span className="font-noto text-xs tracking-wide">{c.miracleMethodTitle}</span>
-                </div>
-                <p className="font-noto text-base text-text-primary leading-relaxed mb-5">{c.miracleTeaser}</p>
-                <span className="inline-flex items-center gap-2 font-noto text-sm text-[#9bd8cf] group-hover:text-text-primary transition-colors duration-200">
-                  {c.miracleCta}
-                  <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
-                </span>
-              </div>
-              <div className="md:w-80 p-1 md:p-2">
-                <div className="aspect-[16/9] md:aspect-[4/3] overflow-hidden rounded-sm h-full">
-                  <img
-                    src={c.miracleGallery[0].src}
-                    alt={c.miracleGallery[0].alt}
-                    loading="lazy"
-                    className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-300"
-                  />
-                </div>
-              </div>
-            </div>
-          </Link>
+          <div className="border-t border-border-custom">
+            <Link
+              to="/secret-miracle"
+              className="group grid gap-3 md:grid-cols-[240px_1fr_auto] md:items-center py-6 border-b border-border-custom hover:border-[#6cbcb2]/50 transition-colors duration-300"
+            >
+              <h3 className="font-noto font-bold text-xl text-text-primary group-hover:text-[#9bd8cf] transition-colors duration-300">{c.miracleRole}</h3>
+              <p className="font-noto text-sm text-text-secondary leading-relaxed">{c.miracleRoleDesc}</p>
+              <span className="inline-flex items-center gap-2 font-noto text-sm text-[#9bd8cf] group-hover:text-text-primary transition-colors duration-200 whitespace-nowrap">
+                {c.miracleCta}
+                <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+              </span>
+            </Link>
+
+            <Link
+              to="/secret-miracle"
+              className="group grid gap-3 md:grid-cols-[240px_1fr_auto] md:items-center py-6 border-b border-border-custom hover:border-[#6cbcb2]/50 transition-colors duration-300"
+            >
+              <h3 className="font-noto font-bold text-xl text-text-primary group-hover:text-[#f4a261] transition-colors duration-300">{c.miracleRole2}</h3>
+              <p className="font-noto text-sm text-text-secondary leading-relaxed">{c.miracleRole2Desc}</p>
+              <span className="inline-flex items-center gap-2 font-noto text-sm text-[#f4a261] group-hover:text-text-primary transition-colors duration-200 whitespace-nowrap">
+                {c.miracleCta}
+                <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+              </span>
+            </Link>
+          </div>
         </div>
       </section>
 
