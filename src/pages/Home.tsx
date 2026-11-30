@@ -50,9 +50,6 @@ type Translation = {
   twoLinkCardTitle: string;
   twoLinkCardTag: string;
   twoLinkCardDesc: string;
-  xianbanCardTitle: string;
-  xianbanCardTag: string;
-  xianbanCardDesc: string;
   awards: { title: string; desc: string }[];
   endorsement: { title: string; desc: string; link?: string };
   contactTitle: string;
@@ -174,9 +171,6 @@ const t: Record<'zh' | 'en', Translation> = {
     twoLinkCardTitle: '2link 虚拟角色智能体',
     twoLinkCardTag: '产品落地',
     twoLinkCardDesc: '面向普通用户的AI虚拟角色伴侣工具。自定义角色、人设记忆、声音克隆、实时语音通话、角色图片生成，支持豆包聊天记录一键迁移。',
-    xianbanCardTitle: '弦伴 String Studio',
-    xianbanCardTag: 'AI互动玩法',
-    xianbanCardDesc: '本地运行的吉他演奏与歌曲创作工作室。比一个手势就能弹空气吉他，拍一张照片就能写歌，作品可下载、在线听、发邮件。现场不依赖外网，坐下来就能弹，弹完带走一首自己的歌。',
     awards: [
       { title: 'ADVX PICO赛道 Web应用第二名', desc: '优胜奖' },
       { title: 'Tripothon S1 世界构建黑客松', desc: '中国赛区上海站 XR 赛道第三名 · 全球总榜 Top100' },
@@ -227,7 +221,7 @@ const t: Record<'zh' | 'en', Translation> = {
     ],
     miracleTitle: '秘奇迹',
     miracleDesc: '把走过的路，讲给还没走的人。',
-    miracleTeaser: '从终点往回拆的「反向传播学习法」，和它长出来的「一起拼码」。',
+    miracleTeaser: '一起拼码与手工川工作室：把方法讲给人，把产品做出来。',
     miracleCta: '读完整故事',
     miracleMethodTitle: '反向传播学习法',
     miracleMethod: '从终点往回拆，而不是从序章读下去。先定结果，卡在哪一步就只补那一步，做出来看看，再用反馈进入下一轮。名字借自神经网络的误差回传——有了结果作参照，试错才有方向。',
@@ -344,9 +338,6 @@ const t: Record<'zh' | 'en', Translation> = {
     twoLinkCardTitle: '2link Virtual Character Agent',
     twoLinkCardTag: 'Product Launch',
     twoLinkCardDesc: 'An AI virtual character companion tool for everyday users. Custom roles, persona memory, voice cloning, real-time voice calls, character image generation, with one-click Doubao chat history migration.',
-    xianbanCardTitle: 'String Studio',
-    xianbanCardTag: 'AI Interaction',
-    xianbanCardDesc: 'A guitar-performance and songwriting studio that runs locally. Play air guitar with a gesture, write a song from a photo, then download it, stream it, or email it. No internet needed on site — sit down, play, and leave with a song of your own.',
     awards: [
       { title: 'ADVX PICO Track Web App', desc: '2nd Place' },
       { title: 'Tripothon S1 World-Building Hackathon', desc: '3rd Place, Shanghai China XR Track · Global Top 100' },
@@ -396,7 +387,7 @@ const t: Record<'zh' | 'en', Translation> = {
     ],
     miracleTitle: 'The Secret Miracle',
     miracleDesc: 'Telling the road I walked to those who have not walked it yet.',
-    miracleTeaser: 'Backpropagation Learning — working backward from the end — and the community it grew into.',
+    miracleTeaser: 'Yiqi Pinma and Lovstudio.AI: sharing the method, building the product.',
     miracleCta: 'Read the full story',
     miracleMethodTitle: 'Backpropagation Learning',
     miracleMethod: 'Work backward from the finish line, instead of reading from chapter one. Fix the result first, patch only the step where you are stuck, ship it, then let feedback drive the next round. The name borrows from error backpropagation in neural networks — with an outcome as reference, trial and error finally has a direction.',
@@ -843,25 +834,6 @@ export function Home() {
               </span>
             </Link>
 
-            {/* Xianban Card — 保持原顺序，新增项目放最后 */}
-            <Link
-              to="/projects/xianban"
-              className="group block min-h-[220px] p-6 border border-border-custom rounded bg-bg-primary hover:border-[#6cbcb2] hover:-translate-y-1 transition-all duration-200"
-            >
-              <span className="inline-block px-2 py-0.5 rounded text-xs font-noto mb-2 bg-[#f4a261]/10 text-[#f4a261] border border-[#f4a261]/30">
-                {c.xianbanCardTag}
-              </span>
-              <h3 className="font-noto font-bold text-lg text-text-primary mb-2 group-hover:text-text-secondary transition-colors">
-                {c.xianbanCardTitle}
-              </h3>
-              <p className="font-noto text-sm text-text-secondary leading-relaxed mb-4">
-                {c.xianbanCardDesc}
-              </p>
-              <span className="inline-flex items-center gap-1 text-sm text-text-muted group-hover:text-text-secondary transition-colors">
-                <span className="font-noto">查看详情</span>
-                <ArrowRight className="w-3 h-3" />
-              </span>
-            </Link>
           </div>
 
         </div>

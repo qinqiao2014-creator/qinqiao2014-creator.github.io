@@ -13,7 +13,6 @@ import { DistanceProject } from './pages/DistanceProject';
 import { LibraryOfBabel } from './pages/LibraryOfBabel';
 import { GardenOfForkingPaths } from './pages/GardenOfForkingPaths';
 import { SecretMiracle } from './pages/SecretMiracle';
-import { XianbanProject } from './pages/XianbanProject';
 import { useEffect } from 'react';
 import Lenis from 'lenis';
 import gsap from 'gsap';
@@ -68,7 +67,6 @@ function App() {
             <Route path="/library-of-babel" element={<LibraryOfBabel />} />
             <Route path="/garden-of-forking-paths" element={<GardenOfForkingPaths />} />
             <Route path="/secret-miracle" element={<SecretMiracle />} />
-            <Route path="/projects/xianban" element={<XianbanProject />} />
             <Route path="*" element={<Navigate to="/" />} />
           </Routes>
         </div>
