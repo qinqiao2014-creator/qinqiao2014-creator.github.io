@@ -937,7 +937,7 @@ export function Home() {
 
           <div className="border-t border-border-custom">
             <Link
-              to="/secret-miracle"
+              to="/yiqipinma"
               className="group grid gap-3 md:grid-cols-[340px_1fr_auto] md:items-center py-6 border-b border-border-custom hover:border-[#6cbcb2]/50 transition-colors duration-300"
             >
               <h3 className="font-noto font-bold text-lg md:text-xl text-text-primary whitespace-nowrap group-hover:text-[#9bd8cf] transition-colors duration-300">{c.miracleRole}</h3>
@@ -949,7 +949,7 @@ export function Home() {
             </Link>
 
             <Link
-              to="/secret-miracle"
+              to="/lovstudio"
               className="group grid gap-3 md:grid-cols-[340px_1fr_auto] md:items-center py-6 border-b border-border-custom hover:border-[#6cbcb2]/50 transition-colors duration-300"
             >
               <h3 className="font-noto font-bold text-lg md:text-xl text-text-primary whitespace-nowrap group-hover:text-[#f4a261] transition-colors duration-300">{c.miracleRole2}</h3>
