@@ -1,7 +1,9 @@
-import { ArrowLeft, ArrowRight, Sparkles } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ExternalLink, Sparkles } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useLang } from '../context/LanguageContext';
 import { Footer } from '../sections/Footer';
+
+const SITE_URL = 'https://www.yiqipinma.com/';
 
 const gallery = [
   { src: '/talks/nanshen-01.jpg', zh: '南京审计大学 · 上架前，先过四关', en: 'Nanjing Audit University · Four gates before shipping' },
@@ -28,6 +30,7 @@ const t = {
     subtitle: '让想法找得到人。',
     desc: '这些分享之后，被问得最多的一句是「我有个想法，找谁一起做」。一起拼码想做的就是让想法找得到人——先定结果，再倒推路径，陪你把问题拆开。',
     intro: '2026 年，带着这套方法走进高校与社群：南京审计大学、南京大学 AI 产业课、南京农业大学、南京师范大学、金审学院、锦创书城……讲同一件事——不是先学会再开始，是边做边校准。',
+    ctaSite: '访问一起拼码官网',
     methodTitle: '反向传播学习法',
     method: '从终点往回拆，而不是从序章读下去。先定结果，卡在哪一步就只补那一步，做出来看看，再用反馈进入下一轮。名字借自神经网络的误差回传——有了结果作参照，试错才有方向。',
     steps: ['我要交付什么', '卡在哪一步', '只补那一步', '做出来看看'],
@@ -42,6 +45,7 @@ const t = {
     subtitle: 'Let ideas find people.',
     desc: 'After these talks, the question I heard most was: "I have an idea — who do I build it with?" Yiqi Pinma exists so ideas can find people — fix the result, work backward, and let someone help you break the problem down.',
     intro: 'In 2026 I took this method into universities and communities: Nanjing Audit University, Nanjing University AI Industry Course, Nanjing Agricultural University, Nanjing Normal University, Jin Shen College, Jinchuang Bookstore... Always the same point — you do not learn first and start later; you calibrate as you build.',
+    ctaSite: 'Visit Yiqi Pinma',
     methodTitle: 'Backpropagation Learning',
     method: 'Work backward from the finish line, instead of reading from chapter one. Fix the result first, patch only the step where you are stuck, ship it, then let feedback drive the next round. The name borrows from error backpropagation in neural networks — with an outcome as reference, trial and error finally has a direction.',
     steps: ['What will I deliver', 'Where am I stuck', 'Patch only that step', 'Ship and see'],
@@ -71,7 +75,11 @@ export function YiqiPinma() {
           <h1 className="font-serif-lit font-bold text-3xl md:text-5xl text-text-primary mb-3 tracking-tight">{c.title}</h1>
           <p className="font-noto text-lg md:text-xl text-text-secondary mb-4">{c.subtitle}</p>
           <p className="font-noto text-sm text-text-muted mb-5 max-w-3xl leading-relaxed">{c.desc}</p>
-          <p className="font-noto text-sm text-text-secondary mb-12 max-w-3xl leading-relaxed">{c.intro}</p>
+          <p className="font-noto text-sm text-text-secondary mb-5 max-w-3xl leading-relaxed">{c.intro}</p>
+          <a href={SITE_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-5 py-3 rounded border border-[#6cbcb2]/60 bg-[#6cbcb2]/12 text-text-primary hover:bg-[#6cbcb2]/18 transition-colors duration-200 mb-12">
+            <span className="font-noto text-sm">{c.ctaSite}</span>
+            <ExternalLink className="w-3.5 h-3.5" />
+          </a>
 
           <section className="mb-14">
             <div className="flex items-center gap-2 mb-4">

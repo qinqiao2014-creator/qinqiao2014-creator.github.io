@@ -7,20 +7,23 @@ import {
   Mail,
   Cpu,
   ExternalLink,
+  Play,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useLang } from '../context/LanguageContext';
 import { Footer } from '../sections/Footer';
 
 const SITE_URL = 'https://xianban.yiqipinma.com/';
+const LOVSTUDIO_URL = 'https://lovstudio.ai/';
+const BILIBILI_VIDEO = 'https://www.bilibili.com/video/BV1cB1czKEFY/';
 
 const gallery = [
   { src: '/identity/shougongchuan.jpg', zh: '手工川工作室 · 创始人手工川 / 品牌合伙人阿早 / 产品弦伴', en: 'Lovstudio.AI · founder Shougongchuan / brand partner Azao / product String Studio' },
   { src: '/awards/xianban-gesture.jpg', zh: '比一个手势就能弹，拍一张照片就能写歌', en: 'One gesture to play, one photo to write a song' },
-  { src: '/awards/xianban-booth.jpg', zh: 'OPC 超级派 · iCAN2026 全国总决赛 · 北京亦创国际会展中心', en: 'OPC Super Party · iCAN2026 Finals · Beijing' },
+  { src: '/awards/opc-album-mainstage.jpg', zh: '北京 OPC 超级派 · 主舞台相册', en: 'Beijing OPC Super Party · Main Stage album' },
+  { src: '/awards/opc-album-opc.jpg', zh: '北京 OPC 超级派 · OPC 相册', en: 'Beijing OPC Super Party · OPC album' },
   { src: '/awards/opc-openshow.jpg', zh: '北京 OPC 超级派 · Open Show', en: 'Beijing OPC Super Party · Open Show' },
   { src: '/awards/opc-selfie.jpg', zh: '北京 OPC 超级派 · iCAN2026 全国总决赛', en: 'Beijing OPC Super Party · iCAN2026 Finals' },
-  { src: '/awards/xianban-partners.jpg', zh: '手工川工作室 · OPC 超级派共创合作伙伴', en: 'Lovstudio.AI · OPC Super Party co-creation partner' },
 ];
 
 const iconMap = { gesture: Guitar, camera: Camera, music: Music2, mail: Mail };
@@ -32,12 +35,14 @@ const t = {
     title: '手工川工作室 · 品牌合伙人',
     subtitle: '把 AI 能力做成普通人能直接使用的产品。',
     desc: '手工川，手工川工作室创始人，全国 OPC 先锋人物。手工川工作室（Lovstudio.AI）专注于内容创作与效率工具，提供 Skill、AI 创造营、百日陪跑、企业 AI 落地咨询等解决方案；也持续把 AI 能力做成普通人能直接使用、现场能跑起来的产品。',
+    ctaStudio: '访问手工川工作室官网',
     productTag: 'AI互动玩法 · 本地运行',
     productTitle: '弦伴 String Studio',
     productSubtitle: '一个本地运行的吉他演奏与歌曲创作工作室',
     productDesc: '不用背指法，比一个手势就能弹空气吉他；想认真弹，还有教学模式。想写歌，拍一张照片，系统识别画面内容生成歌词。整套系统跑在自己的笔记本上，现场不依赖外网。',
     status: '2026.11 · OPC 超级派 · iCAN2026 全国总决赛 · 北京',
     cta: '访问弦伴官网',
+    ctaVideo: '观看 B 站作品介绍',
     featuresTitle: '它能做什么',
     featuresDesc: '演奏、写歌、听歌、带走——四件事在一台笔记本上完成。',
     features: [
@@ -66,12 +71,14 @@ const t = {
     title: 'Lovstudio.AI · Brand Partner',
     subtitle: 'Turning AI capabilities into products people can use directly.',
     desc: 'Shougongchuan is the founder of Lovstudio.AI and a national OPC pioneer. The studio focuses on content creation and productivity tools, offering skills, AI creation camps, 100-day coaching, and enterprise AI consulting, while turning AI capabilities into products people can use directly and run live on site.',
+    ctaStudio: 'Visit Lovstudio.AI',
     productTag: 'AI Interaction · Local First',
     productTitle: 'String Studio',
     productSubtitle: 'A guitar-performance and songwriting studio that runs locally',
     productDesc: 'No chords to memorize — a gesture is enough to play air guitar. For serious practice there is a teaching mode. To write a song, take a photo; the system reads the image and writes the lyrics. The whole thing runs on your own laptop, with no internet needed on site.',
     status: '2026.11 · OPC Super Party · iCAN2026 Finals · Beijing',
     cta: 'Visit String Studio',
+    ctaVideo: 'Watch on Bilibili',
     featuresTitle: 'What it does',
     featuresDesc: 'Play, write, listen, take it away — four things on one laptop.',
     features: [
@@ -122,7 +129,13 @@ export function Lovstudio() {
                 <img src="/identity/shougongchuan.jpg" alt={lang === 'en' ? 'Lovstudio.AI poster' : '手工川工作室海报'} className="w-full h-full object-cover" style={{ objectPosition: 'center 78%' }} />
               </div>
             </div>
-            <p className="font-noto text-sm md:text-base text-text-secondary leading-relaxed">{c.desc}</p>
+            <div className="flex flex-col items-start gap-4">
+              <p className="font-noto text-sm md:text-base text-text-secondary leading-relaxed">{c.desc}</p>
+              <a href={LOVSTUDIO_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-5 py-3 rounded border border-[#f4a261]/50 bg-[#f4a261]/8 text-text-primary hover:bg-[#f4a261]/14 transition-colors duration-200">
+                <span className="font-noto text-sm">{c.ctaStudio}</span>
+                <ExternalLink className="w-3.5 h-3.5 text-[#f4a261]" />
+              </a>
+            </div>
           </div>
 
           <section className="mb-14">
@@ -134,10 +147,16 @@ export function Lovstudio() {
             <p className="font-noto text-lg text-text-secondary mb-4">{c.productSubtitle}</p>
             <p className="font-noto text-sm text-text-muted mb-5 max-w-3xl leading-relaxed">{c.productDesc}</p>
             <p className="font-noto text-xs text-text-muted/60 mb-6">{c.status}</p>
-            <a href={SITE_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-5 py-3 rounded border border-[#6cbcb2]/60 bg-[#6cbcb2]/12 text-text-primary hover:bg-[#6cbcb2]/18 transition-colors duration-200">
-              <span className="font-noto text-sm">{c.cta}</span>
-              <ExternalLink className="w-3.5 h-3.5" />
-            </a>
+            <div className="flex flex-wrap gap-3">
+              <a href={SITE_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-5 py-3 rounded border border-[#6cbcb2]/60 bg-[#6cbcb2]/12 text-text-primary hover:bg-[#6cbcb2]/18 transition-colors duration-200">
+                <span className="font-noto text-sm">{c.cta}</span>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+              <a href={BILIBILI_VIDEO} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-5 py-3 rounded border border-[#f4a261]/50 bg-[#f4a261]/8 text-text-primary hover:bg-[#f4a261]/14 transition-colors duration-200">
+                <Play className="w-3.5 h-3.5 text-[#f4a261]" />
+                <span className="font-noto text-sm">{c.ctaVideo}</span>
+              </a>
+            </div>
           </section>
 
           <section className="mb-12">
@@ -193,7 +212,7 @@ export function Lovstudio() {
               {gallery.map((photo) => (
                 <figure key={photo.src} className="group rounded border border-border-custom bg-bg-secondary/50 overflow-hidden">
                   <div className="aspect-[4/3] overflow-hidden">
-                    <img src={photo.src} alt={lang === 'en' ? photo.en : photo.zh} loading="lazy" className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
+                    <img src={photo.src} alt={lang === 'en' ? photo.en : photo.zh} loading="lazy" className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-[1.02]" />
                   </div>
                   <figcaption className="px-3 py-2 font-noto text-xs text-text-secondary leading-snug border-t border-border-custom/60">{lang === 'en' ? photo.en : photo.zh}</figcaption>
                 </figure>
