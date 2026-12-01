@@ -230,7 +230,7 @@ const t: Record<'zh' | 'en', Translation> = {
     miracleMethodSteps: ['我要交付什么', '卡在哪一步', '只补那一步', '做出来看看'],
     miracleIntro: '2026 年，带着这套方法走进高校与社群：南京审计大学、南京大学 AI 产业课、南京农业大学、南京师范大学、金审学院、锦创书城……讲同一件事——不是先学会再开始，是边做边校准。',
     miracleRole: '一起拼码 · 主理人',
-    miracleRoleDesc: '这些分享之后，被问得最多的一句是「我有个想法，找谁一起做」。一起拼码想做的就是让想法找得到人——先定结果，再倒推路径，陪你把问题拆开。',
+    miracleRoleDesc: '把「反向传播学习法」带进高校与社群：先定结果，再倒推路径，卡在哪一步就只补那一步。一起拼码想做的就是让想法找得到人，也做得出东西。',
     miracleRole2: '手工川工作室 · 品牌合伙人',
     miracleRole2Desc: '手工川，手工川工作室创始人、全国 OPC 先锋人物。工作室专注内容创作与效率工具，旗下产品弦伴把 AI 变成人人可玩的音乐现场。',
     miracleGallery: [
@@ -398,7 +398,7 @@ const t: Record<'zh' | 'en', Translation> = {
     miracleMethodSteps: ['What will I deliver', 'Where am I stuck', 'Patch only that step', 'Ship and see'],
     miracleIntro: 'In 2026 I took this method into universities and communities: Nanjing Audit University, Nanjing University AI Industry Course, Nanjing Agricultural University, Nanjing Normal University, Jin Shen College, Jinchuang Bookstore... Always the same point — you do not learn first and start later; you calibrate as you build.',
     miracleRole: 'Yiqi Pinma · Founder',
-    miracleRoleDesc: 'After these talks, the question I heard most was: "I have an idea — who do I build it with?" Yiqi Pinma exists so ideas can find people — fix the result, work backward, and let someone help you break the problem down.',
+    miracleRoleDesc: 'Bringing Backpropagation Learning into universities and communities: fix the outcome, work backward, and patch only the stuck step — so ideas can find people and ship.',
     miracleRole2: 'Lovstudio.AI · Brand Partner',
     miracleRole2Desc: 'Shougongchuan, founder of Lovstudio.AI and a national OPC pioneer. The studio builds content and productivity tools, including String Studio, which turns AI into a music experience anyone can play.',
     miracleGallery: [
